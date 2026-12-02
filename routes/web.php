@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SupplierController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'showLogin'])->name('login');
@@ -19,5 +20,8 @@ Route::middleware('auth')->group(function () {
 
     // Pengelolaan kategori barang
     Route::resource('categories', CategoryController::class)
+        ->except(['show']);
+    // Pengelolaan supplier
+    Route::resource('suppliers', SupplierController::class)
         ->except(['show']);
 });
