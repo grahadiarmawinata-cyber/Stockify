@@ -260,7 +260,7 @@
 
         <div class="menu-title">Manajemen Inventaris</div>
 
-        <a href="#" class="menu">Data Produk</a>
+        <a href="{{ route('products.index') }}" class="menu">Data Produk</a>
         <a href="{{ route('categories.index') }}" class="menu">Kategori</a>
        <a href="{{ route('suppliers.index') }}" class="menu">Supplier</a>
 

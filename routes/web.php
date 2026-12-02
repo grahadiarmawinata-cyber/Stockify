@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\ProductController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'showLogin'])->name('login');
@@ -24,4 +25,7 @@ Route::middleware('auth')->group(function () {
     // Pengelolaan supplier
     Route::resource('suppliers', SupplierController::class)
         ->except(['show']);
+    // Pengelolaan produk
+    Route::resource('products', ProductController::class)->except(['show']);
+    
 });
