@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class CategoryController extends Controller
+{
+    // Menampilkan seluruh kategori
+    public function index()
+    {
+        $categories = Category::withCount('products')
+            ->latest()
+            ->paginate(10);
+
+        return view('categories.index', compact('categories'));
+    }
+
+    // Menampilkan halaman tambah kategori
+    public function create()
+    {
+        return view('categories.create');
+    }
+
+    // Menyimpan kategori baru
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
+            'description' => ['nullable', 'string'],
+        ], [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.unique' => 'Nama kategori sudah digunakan.',
+        ]);
+
+        Category::create($validated);
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Kategori berhasil ditambahkan.');
+    }
+
+    // Menampilkan halaman edit kategori
+    public function edit(Category $category)
+    {
+        return view('categories.edit', compact('category'));
+    }
+
+    // Memperbarui kategori
+    public function update(Request $request, Category $category)
+    {
+        $validated = $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('categories', 'name')->ignore($category->id),
+            ],
+            'description' => ['nullable', 'string'],
+        ], [
+            'name.required' => 'Nama kategori wajib diisi.',
+            'name.unique' => 'Nama kategori sudah digunakan.',
+        ]);
+
+        $category->update($validated);
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Kategori berhasil diperbarui.');
+    }
+
+    // Menghapus kategori
+    public function destroy(Category $category)
+    {
+        if ($category->products()->exists()) {
+            return redirect()
+                ->route('categories.index')
+                ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh produk.');
+        }
+
+        $category->delete();
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Kategori berhasil dihapus.');
+    }
+}
