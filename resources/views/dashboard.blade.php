@@ -263,10 +263,11 @@
         <a href="{{ route('products.index') }}" class="menu">Data Produk</a>
         <a href="{{ route('categories.index') }}" class="menu">Kategori</a>
        <a href="{{ route('suppliers.index') }}" class="menu">Supplier</a>
+       
 
         <div class="menu-title">Transaksi</div>
 
-        <a href="#" class="menu">Barang Masuk</a>
+        <a href="{{ route('stock-ins.index') }}" class="menu">Barang Masuk</a>
         <a href="#" class="menu">Barang Keluar</a>
         <a href="#" class="menu">Laporan Stok</a>
     </aside>

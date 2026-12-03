@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StockInController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'showLogin'])->name('login');
@@ -27,5 +28,11 @@ Route::middleware('auth')->group(function () {
         ->except(['show']);
     // Pengelolaan produk
     Route::resource('products', ProductController::class)->except(['show']);
+    // Pengelolaan barang masuk
+    Route::resource('stock-ins', StockInController::class)->only([
+    'index',
+    'create',
+    'store'
+]);
     
 });
