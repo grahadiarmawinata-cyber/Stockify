@@ -1,25 +1,54 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+
+    <div style="font-size:14px;color:#64748b;line-height:1.7;margin-bottom:25px;">
+        Masukkan alamat email yang terdaftar pada Stockify.
+        Kami akan mengirimkan tautan untuk mengatur ulang password Anda.
     </div>
 
-    <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('password.email') }}">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="form-group">
+            <label for="email">Alamat Email</label>
+
+            <input
+                id="email"
+                type="email"
+                name="email"
+                class="form-control"
+                value="{{ old('email') }}"
+                placeholder="Masukkan alamat email"
+                required
+                autofocus
+                autocomplete="email"
+            >
+
+            @error('email')
+                <p style="color:#dc2626;font-size:13px;margin-top:6px;">
+                    {{ $message }}
+                </p>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+        <button
+            type="submit"
+            class="btn btn-primary"
+            style="width:100%;padding:13px;"
+        >
+            Kirim Tautan Reset Password
+        </button>
+
+        <div style="text-align:center;margin-top:22px;">
+            <a
+                href="{{ route('login') }}"
+                style="font-size:13px;color:#2563eb;font-weight:600;"
+            >
+                ← Kembali ke Login
+            </a>
         </div>
+
     </form>
+
 </x-guest-layout>

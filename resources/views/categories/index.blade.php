@@ -1,193 +1,39 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Kategori - Stockify</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<x-app-layout>
 
-        body {
-            background: #f4f6fa;
-            color: #263248;
-            padding: 35px;
-        }
+    <x-slot name="header">
+        <div>
+            <h1>Data Kategori</h1>
+            <p>Kelola kategori barang pada inventaris Stockify.</p>
+        </div>
+    </x-slot>
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            gap: 15px;
-        }
-
-        h1 {
-            font-size: 26px;
-            margin-bottom: 7px;
-        }
-
-        .subtitle {
-            color: #778196;
-            font-size: 14px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 11px 17px;
-            border: none;
-            border-radius: 7px;
-            text-decoration: none;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: #3155b5;
-            color: white;
-        }
-
-        .btn-secondary {
-            background: #e8edf6;
-            color: #3155b5;
-        }
-
-        .btn-edit {
-            background: #fff4dc;
-            color: #a66b00;
-        }
-
-        .btn-delete {
-            background: #ffe8e8;
-            color: #d13b3b;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.04);
-        }
-
-        .alert {
-            padding: 13px 16px;
-            border-radius: 7px;
-            margin-bottom: 18px;
-            font-size: 14px;
-        }
-
-        .success {
-            background: #e4f7eb;
-            color: #207544;
-        }
-
-        .error {
-            background: #ffe8e8;
-            color: #bd3030;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            padding: 15px 12px;
-            text-align: left;
-            border-bottom: 1px solid #edf0f5;
-            font-size: 13px;
-        }
-
-        th {
-            color: #778196;
-            background: #f8f9fc;
-        }
-
-        .badge {
-            background: #eaf0ff;
-            color: #3155b5;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-        }
-
-        .actions {
-            display: flex;
-            gap: 7px;
-            align-items: center;
-        }
-
-        .actions form {
-            display: inline;
-        }
-
-        .empty {
-            text-align: center;
-            color: #8993a5;
-            padding: 35px;
-        }
-
-        .pagination {
-            margin-top: 20px;
-        }
-
-        @media (max-width: 700px) {
-            body {
-                padding: 15px;
-            }
-
-            .header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .card {
-                overflow-x: auto;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="header">
-            <div>
-                <h1>Data Kategori</h1>
-                <p class="subtitle">Kelola kategori barang pada inventaris Stockify.</p>
-            </div>
-
-            <div>
-                <a href="{{ route('dashboard') }}" class="btn btn-secondary">
-                    Kembali
-                </a>
-
-                <a href="{{ route('categories.create') }}" class="btn btn-primary">
-                    + Tambah Kategori
-                </a>
-            </div>
+    <div class="page-heading">
+        <div>
+            <h2>Daftar Kategori Barang</h2>
+            <p>Informasi kategori yang digunakan untuk mengelompokkan produk.</p>
         </div>
 
-        @if(session('success'))
-            <div class="alert success">{{ session('success') }}</div>
-        @endif
+        <a href="{{ route('categories.create') }}" class="btn btn-primary">
+            + Tambah Kategori
+        </a>
+    </div>
 
-        @if(session('error'))
-            <div class="alert error">{{ session('error') }}</div>
-        @endif
+    @if(session('success'))
+        <div class="alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
 
-        <div class="card">
-            <h3>Daftar Kategori Barang</h3>
+    @if(session('error'))
+        <div class="alert-error">
+            {{ session('error') }}
+        </div>
+    @endif
 
-            <table>
+    <div class="card">
+
+        <div class="table-wrap">
+            <table class="data-table">
                 <thead>
                     <tr>
                         <th>No.</th>
@@ -202,27 +48,34 @@
                     @forelse($categories as $category)
                         <tr>
                             <td>{{ $categories->firstItem() + $loop->index }}</td>
-                            <td><strong>{{ $category->name }}</strong></td>
-                            <td>{{ $category->description ?: '-' }}</td>
+
                             <td>
-                                <span class="badge">
+                                <strong>{{ $category->name }}</strong>
+                            </td>
+
+                            <td>{{ $category->description ?: '-' }}</td>
+
+                            <td>
+                                <span style="display:inline-block;background:#dbeafe;color:#1d4ed8;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:600;">
                                     {{ $category->products_count }} Produk
                                 </span>
                             </td>
+
                             <td>
-                                <div class="actions">
+                                <div style="display:flex;gap:6px;align-items:center;">
                                     <a href="{{ route('categories.edit', $category) }}"
-                                       class="btn btn-edit">
+                                       class="btn btn-warning">
                                         Edit
                                     </a>
 
                                     <form action="{{ route('categories.destroy', $category) }}"
                                           method="POST"
+                                          style="display:inline;"
                                           onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="btn btn-delete">
+                                        <button type="submit" class="btn btn-danger">
                                             Hapus
                                         </button>
                                     </form>
@@ -231,7 +84,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="empty">
+                            <td colspan="5" class="empty-state">
                                 Belum ada kategori barang.
                                 Silakan tambahkan kategori pertama.
                             </td>
@@ -239,11 +92,12 @@
                     @endforelse
                 </tbody>
             </table>
-
-            <div class="pagination">
-                {{ $categories->links() }}
-            </div>
         </div>
+
+        <div style="margin-top:20px;">
+            {{ $categories->links() }}
+        </div>
+
     </div>
-</body>
-</html>
+
+</x-app-layout>
