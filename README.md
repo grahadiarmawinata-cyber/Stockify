@@ -1,58 +1,232 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+STOCKIFY
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Manajemen Inventaris Barang
 
-## About Laravel
+Stockify adalah aplikasi berbasis web yang digunakan untuk membantu pengelolaan inventaris barang. Aplikasi ini menyediakan fitur pengelolaan data produk, kategori, supplier, pencatatan barang masuk dan barang keluar, serta pemantauan persediaan barang.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. Autentikasi Pengguna
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Login dan logout menggunakan Laravel Breeze.
 
-## Learning Laravel
+Registrasi pengguna.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Mendukung role Admin dan Petugas.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pengguna yang mendaftar melalui form registrasi mendapatkan role Petugas secara otomatis.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+2. Dashboard Inventaris
 
-## Agentic Development
+Menampilkan total produk.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Menampilkan total kategori.
 
-```bash
-composer require laravel/boost --dev
+Menampilkan total supplier.
 
-php artisan boost:install
-```
+Menampilkan total stok barang.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Menampilkan daftar produk dengan stok menipis.
 
-## Contributing
+Menampilkan aktivitas transaksi barang masuk dan keluar terbaru.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Manajemen Data Master
 
-## Code of Conduct
+Mengelola data kategori barang.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Mengelola data supplier.
 
-## Security Vulnerabilities
+Mengelola data produk.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Menambahkan, melihat, mengubah, dan menghapus data.
 
-## License
+4. Transaksi Barang
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Mencatat transaksi barang masuk.
+
+Menambahkan stok produk secara otomatis.
+
+Mencatat transaksi barang keluar.
+
+Mengurangi stok produk secara otomatis.
+
+Mencegah transaksi barang keluar melebihi jumlah stok yang tersedia.
+
+5. Riwayat Transaksi
+
+Menampilkan riwayat barang masuk dan barang keluar.
+
+Menampilkan informasi produk, jumlah transaksi, pengguna, dan tanggal transaksi.
+
+Teknologi yang Digunakan
+
+Teknologi
+
+Kegunaan
+
+PHP 8.5
+
+Bahasa pemrograman backend
+
+Laravel 13
+
+Framework aplikasi web
+
+Laravel Breeze 2.4.2
+
+Autentikasi pengguna
+
+MySQL
+
+Database
+
+Blade
+
+Template engine
+
+HTML & CSS
+
+Tampilan aplikasi
+
+JavaScript
+
+Interaksi frontend
+
+Vite
+
+Pengelolaan aset frontend
+
+Git & GitHub
+
+Version control
+
+Persyaratan Sistem
+
+Pastikan perangkat sudah memiliki:
+
+PHP 8.5 atau versi yang kompatibel.
+
+Composer.
+
+Node.js dan NPM.
+
+MySQL.
+
+Git.
+
+Web browser.
+
+Instalasi
+
+1. Clone Repository
+
+git clone https://github.com/USERNAME/stockify.git
+
+Masuk ke direktori proyek:
+
+cd stockify
+
+2. Install Dependency
+
+Install dependency Laravel:
+
+composer install
+
+Install dependency frontend:
+
+npm install
+
+3. Konfigurasi Environment
+
+Salin file .env.example menjadi .env.
+
+Untuk Windows PowerShell:
+
+Copy-Item .env.example .env
+
+Buat application key:
+
+php artisan key:generate
+
+4. Konfigurasi Database
+
+Buat database dengan nama:
+
+CREATE DATABASE stockify;
+
+Kemudian sesuaikan konfigurasi database pada file .env:
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=stockify
+DB_USERNAME=root
+DB_PASSWORD=
+
+Sesuaikan username dan password dengan konfigurasi MySQL pada perangkat masing-masing.
+
+5. Migrasi Database
+
+Jalankan perintah:
+
+php artisan migrate
+
+Perintah tersebut digunakan untuk membuat tabel-tabel database sesuai migration yang tersedia.
+
+6. Build Frontend
+
+Jalankan:
+
+npm run build
+
+7. Jalankan Aplikasi
+
+Jalankan server Laravel:
+
+php artisan serve
+
+Buka aplikasi melalui browser:
+
+http://127.0.0.1:8000
+
+Struktur Menu Aplikasi
+
+Stockify
+│
+├── Landing Page
+│
+├── Login
+│
+└── Dashboard
+    │
+    ├── Dashboard Inventaris
+    │
+    ├── Data Master
+    │   ├── Kategori Barang
+    │   ├── Supplier
+    │   └── Data Produk
+    │
+    └── Transaksi
+        ├── Barang Masuk
+        ├── Barang Keluar
+        └── Riwayat Transaksi
+
+Role Pengguna
+
+Role
+
+Keterangan
+
+Admin
+
+Pengguna dengan hak akses administrator
+
+Petugas
+
+Pengguna yang melakukan pengelolaan inventaris dan transaksi
+
+Pengembang
+
+Stockify – Sistem Manajemen Inventaris Barang
+
+Proyek ini dikembangkan sebagai bagian dari pembelajaran pengembangan aplikasi web menggunakan framework Laravel.
