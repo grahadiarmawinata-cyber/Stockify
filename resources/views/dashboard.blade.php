@@ -269,7 +269,7 @@
 
         <a href="{{ route('stock-ins.index') }}" class="menu">Barang Masuk</a>
         <a href="{{ route('stock-outs.index') }}" class="menu">Barang Keluar</a>
-        <a href="#" class="menu">Laporan Stok</a>
+        <a href="{{ route('transactions.history') }}" class="menu">Riwayat Transaksi</a>
     </aside>
 
     <main class="main">

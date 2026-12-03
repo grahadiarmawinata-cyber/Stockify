@@ -8,6 +8,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\StockInController;
 use App\Http\Controllers\StockOutController;
+use App\Http\Controllers\TransactionHistoryController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [AuthController::class, 'showLogin'])->name('login');
@@ -41,5 +42,8 @@ Route::middleware('auth')->group(function () {
         'create',
         'store'
     ]);
+    // Riwayat transaksi
+    Route::get('/transactions/history', [TransactionHistoryController::class, 'index'])
+    ->name('transactions.history');
     
 });
