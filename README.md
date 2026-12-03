@@ -1,160 +1,152 @@
-STOCKIFY
+# STOCKIFY
+### Sistem Manajemen Inventaris Barang
 
-Sistem Manajemen Inventaris Barang
+Stockify merupakan aplikasi berbasis web yang dikembangkan untuk membantu proses pengelolaan inventaris barang secara terstruktur. Aplikasi ini menyediakan pengelolaan data produk, kategori, supplier, pencatatan transaksi barang masuk dan barang keluar, serta pemantauan persediaan barang.
 
-Stockify adalah aplikasi berbasis web yang digunakan untuk membantu pengelolaan inventaris barang. Aplikasi ini menyediakan fitur pengelolaan data produk, kategori, supplier, pencatatan barang masuk dan barang keluar, serta pemantauan persediaan barang.
+## Fitur Utama
 
-Fitur Utama
+### 1. Landing Page
+- Menampilkan informasi aplikasi Stockify.
+- Menampilkan fitur utama aplikasi.
+- Menyediakan akses menuju halaman login.
 
-1. Autentikasi Pengguna
+### 2. Autentikasi Pengguna
+- Login dan logout menggunakan Laravel Breeze.
+- Registrasi pengguna.
+- Fitur lupa dan reset password.
+- Pengelolaan profil pengguna.
+- Mendukung role Admin dan Petugas.
 
-Login dan logout menggunakan Laravel Breeze.
+### 3. Dashboard Inventaris
+- Menampilkan total produk.
+- Menampilkan total kategori.
+- Menampilkan total supplier.
+- Menampilkan total stok barang.
+- Menampilkan produk dengan stok menipis.
+- Menampilkan aktivitas barang masuk dan barang keluar terbaru.
 
-Registrasi pengguna.
+### 4. Manajemen Data Master
+- Mengelola data kategori barang.
+- Mengelola data supplier.
+- Mengelola data produk.
+- Menambahkan, melihat, mengubah, dan menghapus data.
 
-Mendukung role Admin dan Petugas.
+### 5. Transaksi Barang
+- Mencatat transaksi barang masuk.
+- Menambahkan jumlah stok produk secara otomatis.
+- Mencatat transaksi barang keluar.
+- Mengurangi jumlah stok produk secara otomatis.
+- Memvalidasi ketersediaan stok sebelum transaksi barang keluar disimpan.
 
-Pengguna yang mendaftar melalui form registrasi mendapatkan role Petugas secara otomatis.
+### 6. Riwayat Transaksi
+- Menampilkan riwayat barang masuk.
+- Menampilkan riwayat barang keluar.
+- Menampilkan tanggal transaksi.
+- Menampilkan informasi produk dan jumlah transaksi.
+- Menampilkan nama petugas dan keterangan transaksi.
 
-2. Dashboard Inventaris
+### 7. Profil Pengguna
+- Mengubah nama dan email.
+- Mengubah password.
+- Menyediakan fitur penghapusan akun.
 
-Menampilkan total produk.
+## Teknologi yang Digunakan
 
-Menampilkan total kategori.
+| Teknologi | Kegunaan |
+|---|---|
+| PHP 8.5 | Bahasa pemrograman backend |
+| Laravel 13 | Framework aplikasi web |
+| Laravel Breeze 2.4.2 | Autentikasi pengguna |
+| MySQL | Database |
+| Blade | Template engine |
+| HTML | Struktur halaman |
+| CSS | Desain dan tampilan aplikasi |
+| JavaScript | Interaksi frontend |
+| Vite | Pengelolaan aset frontend |
+| Git | Version control |
+| GitHub | Penyimpanan repository |
 
-Menampilkan total supplier.
+## Tampilan Aplikasi
 
-Menampilkan total stok barang.
+Aplikasi Stockify menggunakan kombinasi warna berikut:
 
-Menampilkan daftar produk dengan stok menipis.
+- Navy: `#172554`
+- Biru: `#2563eb`
+- Latar belakang: `#f1f5f9`
+- Putih: `#ffffff`
 
-Menampilkan aktivitas transaksi barang masuk dan keluar terbaru.
+Desain aplikasi dibuat responsif dan menggunakan layout yang konsisten pada halaman dashboard, data master, transaksi, serta profil pengguna.
 
-3. Manajemen Data Master
+## Persyaratan Sistem
 
-Mengelola data kategori barang.
+Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 
-Mengelola data supplier.
+- PHP 8.5 atau versi yang kompatibel.
+- Composer.
+- Node.js dan NPM.
+- MySQL.
+- Git.
+- Web browser.
 
-Mengelola data produk.
+## Instalasi dan Konfigurasi
 
-Menambahkan, melihat, mengubah, dan menghapus data.
+### 1. Clone Repository
 
-4. Transaksi Barang
-
-Mencatat transaksi barang masuk.
-
-Menambahkan stok produk secara otomatis.
-
-Mencatat transaksi barang keluar.
-
-Mengurangi stok produk secara otomatis.
-
-Mencegah transaksi barang keluar melebihi jumlah stok yang tersedia.
-
-5. Riwayat Transaksi
-
-Menampilkan riwayat barang masuk dan barang keluar.
-
-Menampilkan informasi produk, jumlah transaksi, pengguna, dan tanggal transaksi.
-
-Teknologi yang Digunakan
-
-Teknologi
-
-Kegunaan
-
-PHP 8.5
-
-Bahasa pemrograman backend
-
-Laravel 13
-
-Framework aplikasi web
-
-Laravel Breeze 2.4.2
-
-Autentikasi pengguna
-
-MySQL
-
-Database
-
-Blade
-
-Template engine
-
-HTML & CSS
-
-Tampilan aplikasi
-
-JavaScript
-
-Interaksi frontend
-
-Vite
-
-Pengelolaan aset frontend
-
-Git & GitHub
-
-Version control
-
-Persyaratan Sistem
-
-Pastikan perangkat sudah memiliki:
-
-PHP 8.5 atau versi yang kompatibel.
-
-Composer.
-
-Node.js dan NPM.
-
-MySQL.
-
-Git.
-
-Web browser.
-
-Instalasi
-
-1. Clone Repository
-
-git clone https://github.com/USERNAME/stockify.git
+```bash
+git clone https://github.com/grahadiarmawinata-cyber/stockify.git
+```
 
 Masuk ke direktori proyek:
 
+```bash
 cd stockify
+```
 
-2. Install Dependency
+### 2. Install Dependency
 
 Install dependency Laravel:
 
+```bash
 composer install
+```
 
 Install dependency frontend:
 
+```bash
 npm install
+```
 
-3. Konfigurasi Environment
+### 3. Konfigurasi Environment
 
-Salin file .env.example menjadi .env.
+Salin file `.env.example` menjadi `.env`.
 
 Untuk Windows PowerShell:
 
+```powershell
 Copy-Item .env.example .env
+```
 
 Buat application key:
 
+```bash
 php artisan key:generate
+```
 
-4. Konfigurasi Database
+### 4. Konfigurasi Database
 
 Buat database dengan nama:
 
+```sql
 CREATE DATABASE stockify;
+```
 
-Kemudian sesuaikan konfigurasi database pada file .env:
+Kemudian sesuaikan konfigurasi database pada file `.env`:
+
+```env
+APP_NAME=Stockify
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -162,71 +154,96 @@ DB_PORT=3306
 DB_DATABASE=stockify
 DB_USERNAME=root
 DB_PASSWORD=
+```
 
 Sesuaikan username dan password dengan konfigurasi MySQL pada perangkat masing-masing.
 
-5. Migrasi Database
+### 5. Migrasi Database
 
 Jalankan perintah:
 
+```bash
 php artisan migrate
+```
 
-Perintah tersebut digunakan untuk membuat tabel-tabel database sesuai migration yang tersedia.
+Perintah tersebut digunakan untuk membuat tabel database berdasarkan migration yang tersedia.
 
-6. Build Frontend
+### 6. Build Frontend
 
 Jalankan:
 
+```bash
 npm run build
+```
 
-7. Jalankan Aplikasi
+### 7. Jalankan Aplikasi
 
 Jalankan server Laravel:
 
+```bash
 php artisan serve
+```
 
 Buka aplikasi melalui browser:
 
+```text
 http://127.0.0.1:8000
+```
 
-Struktur Menu Aplikasi
+## Struktur Menu Aplikasi
 
-Stockify
+```text
+STOCKIFY
 │
 ├── Landing Page
 │
-├── Login
+├── Autentikasi
+│   ├── Login
+│   ├── Register
+│   ├── Lupa Password
+│   └── Reset Password
 │
 └── Dashboard
     │
     ├── Dashboard Inventaris
     │
-    ├── Data Master
+    ├── Manajemen Inventaris
+    │   ├── Data Produk
     │   ├── Kategori Barang
-    │   ├── Supplier
-    │   └── Data Produk
+    │   └── Supplier
     │
-    └── Transaksi
-        ├── Barang Masuk
-        ├── Barang Keluar
-        └── Riwayat Transaksi
+    ├── Transaksi
+    │   ├── Barang Masuk
+    │   ├── Barang Keluar
+    │   └── Riwayat Transaksi
+    │
+    └── Profil Pengguna
+        ├── Informasi Profil
+        ├── Ubah Password
+        └── Hapus Akun
+```
 
-Role Pengguna
+## Role Pengguna
 
-Role
+Stockify memiliki dua jenis role pengguna:
 
-Keterangan
+| Role | Keterangan |
+|---|---|
+| Admin | Disiapkan untuk pengelolaan sistem dan data inventaris. |
+| Petugas | Pengguna yang melakukan aktivitas pengelolaan inventaris dan transaksi. |
 
-Admin
+Pengguna yang melakukan registrasi melalui aplikasi akan mendapatkan role Petugas secara otomatis. Pembatasan akses berdasarkan role akan dikembangkan pada tahap berikutnya.
 
-Pengguna dengan hak akses administrator
+## Repository
 
-Petugas
+GitHub: https://github.com/grahadiarmawinata-cyber/stockify
 
-Pengguna yang melakukan pengelolaan inventaris dan transaksi
+## Pengembang
 
-Pengembang
-
-Stockify – Sistem Manajemen Inventaris Barang
+**Stockify – Sistem Manajemen Inventaris Barang**
 
 Proyek ini dikembangkan sebagai bagian dari pembelajaran pengembangan aplikasi web menggunakan framework Laravel.
+
+---
+
+© 2026 Stockify. All Rights Reserved.
